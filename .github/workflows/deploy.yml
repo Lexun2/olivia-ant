@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -39,6 +40,21 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+      - name: Wait for Pages artifact to be indexed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[].name' | grep -qx 'github-pages'; then
+              echo "The github-pages artifact is ready (attempt $attempt)."
+              exit 0
+            fi
+            echo "Waiting for the artifact to appear (attempt $attempt)..."
+            sleep 3
+          done
+          echo "The github-pages artifact did not appear in time." >&2
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
