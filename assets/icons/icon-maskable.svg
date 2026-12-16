@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#1C4B3C"/>
+
+  <!-- Для адаптивных иконок Android: рисунок уменьшен и целиком лежит в безопасной зоне -->
+  <g transform="translate(512 512) scale(0.86) translate(-512 -512)">
+    <circle cx="512" cy="544" r="392" fill="#14382D"/>
+    <circle cx="512" cy="512" r="382" fill="#F3BF43" stroke="#1E231D" stroke-width="30"/>
+    <path d="M214 438A322 322 0 0 1 370 236" fill="none" stroke="#FFF9EC" stroke-width="22" stroke-linecap="round" opacity=".3"/>
+
+    <g transform="translate(512 518) rotate(13) scale(10.4) translate(-32 -34)">
+      <g fill="none" stroke="#1E231D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M27 36 17 40l-6 7M25 42l-8 5-3 8M29 47l-5 7-1 5"/>
+        <path d="M37 36l10 4 6 7M39 42l8 5 3 8M35 47l5 7 1 5"/>
+        <path d="M28 13c-3-4-7-5-10-3M36 13c3-4 7-5 10-3"/>
+      </g>
+      <circle cx="18" cy="10" r="2.3" fill="#1E231D"/>
+      <circle cx="46" cy="10" r="2.3" fill="#1E231D"/>
+
+      <ellipse cx="32" cy="46" rx="10.2" ry="11.6" fill="#D96A2C" stroke="#1E231D" stroke-width="2.6"/>
+      <path d="M24 43c4-2 12-2 16 0M23.7 50c4-2 12-2 16.5 0" fill="none" stroke="#A9491D" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+      <ellipse cx="27.5" cy="42" rx="3" ry="1.6" fill="#FFE6AC" opacity=".45" transform="rotate(-24 27.5 42)"/>
+
+      <ellipse cx="32" cy="31" rx="6.3" ry="7.3" fill="#E98B2E" stroke="#1E231D" stroke-width="2.6"/>
+      <circle cx="32" cy="19" r="8.2" fill="#F5B83F" stroke="#1E231D" stroke-width="2.6"/>
+
+      <circle cx="28.5" cy="17.1" r="2.4" fill="#FFF9E9" stroke="#1E231D" stroke-width="1.5"/>
+      <circle cx="35.5" cy="17.1" r="2.4" fill="#FFF9E9" stroke="#1E231D" stroke-width="1.5"/>
+      <circle cx="28.7" cy="16.5" r="1.1" fill="#1E231D"/>
+      <circle cx="35.7" cy="16.5" r="1.1" fill="#1E231D"/>
+    </g>
+  </g>
+</svg>

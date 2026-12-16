@@ -4,9 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1C4B3C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Муравей Оливии">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="application-name" content="Муравей Оливии">
   <meta name="description" content="Муравей Оливии — весёлая игра, в которой нужно рисовать чернильные стены и не дать Усачу сбежать с листа: запертый муравей за 3 секунды прогрызает дыру.">
   <title>Муравей Оливии — побег со стола</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <script>
+    // Манифест нужен только на сайте. При открытии index.html с диска не подключаем его,
+    // чтобы браузер не ругался на fetch по протоколу file://.
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = "./manifest.webmanifest";
+      document.head.appendChild(manifestLink);
+    }
+  </script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>

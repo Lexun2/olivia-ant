@@ -133,6 +133,47 @@ def run_desktop(browser, base):
     check(s["title"] == TITLE and s["brand"] == "Муравей Оливии", "название в заголовке и шапке — «Муравей Оливии»")
     check(s["penVisible"] is False, "индикатор пера скрыт до старта")
     check(page.locator(".brand__name").inner_text().replace("\n", " ") == "Муравей Оливии", "логотип отображается полностью")
+    pwa = page.evaluate(
+        """async () => {
+          const appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+          const manifestLink = document.querySelector('link[rel="manifest"]');
+          if (!appleLink || !manifestLink) return null;
+          const apple = new Image();
+          apple.src = appleLink.href;
+          await apple.decode();
+          const manifest = await (await fetch(manifestLink.href)).json();
+          const icons = [];
+          for (const icon of manifest.icons) {
+            const img = new Image();
+            img.src = new URL(icon.src, manifestLink.href).href;
+            await img.decode();
+            icons.push({ w: img.naturalWidth, h: img.naturalHeight, purpose: icon.purpose || 'any' });
+          }
+          return {
+            appleHref: appleLink.href,
+            apple: [apple.naturalWidth, apple.naturalHeight],
+            name: manifest.name,
+            display: manifest.display,
+            start: manifest.start_url,
+            icons,
+            capable: document.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content,
+            title: document.querySelector('meta[name="apple-mobile-web-app-title"]')?.content,
+          };
+        }"""
+    )
+    check(
+        pwa is not None and pwa["apple"] == [180, 180] and pwa["appleHref"].endswith("/assets/icons/apple-touch-icon.png"),
+        "для iPhone подключена apple-touch-icon 180×180",
+    )
+    check(
+        pwa["name"] == "Муравей Оливии"
+        and pwa["display"] == "standalone"
+        and pwa["capable"] == "yes"
+        and pwa["title"] == "Муравей Оливии"
+        and [(i["w"], i["h"], i["purpose"]) for i in pwa["icons"]]
+        == [(192, 192, "any"), (512, 512, "any"), (512, 512, "maskable")],
+        "manifest и иконки 192/512/maskable настроены для установки на телефон",
+    )
     check(page.evaluate("document.documentElement.scrollWidth === innerWidth"), "нет горизонтальной прокрутки на 1440×900")
 
     page.locator("#primaryBtn").click()
